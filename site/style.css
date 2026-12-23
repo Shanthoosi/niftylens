@@ -49,7 +49,7 @@ nav a[aria-current] { color: var(--ink); background: var(--card); }
 }
 
 /* ---------- big price, buttons and charts ---------- */
-.price { font-size: clamp(50px, 10vw, 108px); font-weight: 300; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.price { font-size: clamp(38px, 6vw, 64px); font-weight: 300; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .tools { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; margin: 16px 0; }
 .choice { display: flex; flex-wrap: wrap; gap: 4px; }
 .choice button { background: none; border-color: transparent; color: var(--soft); }
