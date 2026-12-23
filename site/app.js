@@ -43,7 +43,7 @@ const sectors = [...new Set(stocks.map((s) => s.sector))].map((name) => {
 $("asof").textContent = day(data.dates[DAYS - 1]);
 $("foot").textContent = `Data check: ${data.message}. End-of-day prices from Yahoo Finance (unofficial). For learning, not investment advice.`;
 
-// ---------- 4. parts used on several pages ----------
+const running = [index, ...stocks].map((s) => `<a href="#${s === index ? "home" : `stock-${s.id}`}"><b>${safe(s.name)}</b> ${money(s.now)} ${percent(s.change)}</a>`).join(""); $("ticker").innerHTML = `<div>${running}${running.replaceAll("<a ", `<a tabindex="-1" aria-hidden="true" `)}</div>`; // ---------- 4. parts used on several pages ----------
 const RANGES = { "1M": 21, "3M": 63, "6M": 126, "1Y": 250 };
 const lastDays = (range) => Math.min(RANGES[range], DAYS);
 
@@ -103,7 +103,7 @@ function homePage() {
   const rose = today.filter((s) => s.change >= 0).length, best = [...today].sort((a, b) => b.change - a.change);
     page.innerHTML = `<h1 style="margin:0">Market overview</h1><p class="soft" style="margin:6px 0 24px">NIFTY 50 and ${stocks.length} major Indian companies at a glance</p><h2 style="font-size:20px;margin:0">NIFTY 50</h2><div class="price" id="price"></div><p id="change"></p>
     <div class="tools"><div id="range"></div></div><svg class="chart" id="chart" role="img" aria-label="NIFTY 50 chart"></svg>
-    <h2>${rose} ${rose === 1 ? "stock" : "stocks"} rose, ${today.length - rose} fell</h2>
+    <h2>${rose} ${rose === 1 ? "stock" : "stocks"} rise, ${today.length - rose} fall</h2>
     <p class="soft">Each dot is one company, placed by its change. Tap a dot.</p>
     <div class="picked" id="picked" aria-live="polite"></div><svg id="map" role="group" aria-label="Market map"></svg>
     <div class="two"><div><h2>Top gainers</h2>${best.slice(0, 4).map(row).join("")}</div>
@@ -111,7 +111,7 @@ function homePage() {
   const draw = () => {
     const first = DAYS - lastDays(homeRange), read = priceReader(index, first);
     read(null);
-    drawChart($("chart"), [{ values: index.close.slice(first), color: "var(--down)" }], { dates: data.dates.slice(first), read, fill: true });
+    drawChart($("chart"), [{ values: index.close.slice(first), color: "var(--main)" }], { dates: data.dates.slice(first), read, fill: true });
   };
   choice($("range"), Object.keys(RANGES), homeRange, (r) => { homeRange = r; draw(); });
   draw();
@@ -222,7 +222,7 @@ function stockPage(s) {
   const draw = () => {
     const first = DAYS - lastDays(stockRange), read = priceReader(s, first);
     read(null);
-    drawChart($("chart"), [{ values: s.close.slice(first), color: "var(--down)" }, { values: ma30.slice(first), color: "var(--soft)", dashed: true }],
+    drawChart($("chart"), [{ values: s.close.slice(first), color: "var(--main)" }, { values: ma30.slice(first), color: "var(--soft)", dashed: true }],
       { dates: data.dates.slice(first), read, candles: stockType === "Candles" ? s.prices.slice(first) : null, fill: stockType === "Line" });
   };
   choice($("range"), Object.keys(RANGES), stockRange, (r) => { stockRange = r; draw(); });

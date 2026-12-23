@@ -30,8 +30,8 @@ export function drawChart(svg, lines, { dates, read, candles, fill, digits = 0 }
 
   // 4. A soft area under the first line
   if (fill) {
-    out += `<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="var(--down)" stop-opacity=".35"/>
-      <stop offset="1" stop-color="var(--down)" stop-opacity="0"/></linearGradient></defs>
+    out += `<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="var(--main)" stop-opacity=".35"/>
+      <stop offset="1" stop-color="var(--main)" stop-opacity="0"/></linearGradient></defs>
       <path class="fade" d="${path(lines[0].values)}L${x(n - 1)} ${height - bottom}L${x(lines[0].values.findIndex((v) => v != null))} ${height - bottom}Z" fill="url(#area)"/>`;
   }
 

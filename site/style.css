@@ -1,12 +1,4 @@
-/* ---------- colours: every colour is a variable, so the theme switch changes them all ---------- */
-:root { --bg: #1a0f1f; --card: #26172d; --line: #46324f; --soft: #c3b3cf; --ink: #ffffff;
-  --up: #7fe6c4; --down: #ff8fa3; --c1: #ff8fa3; --c2: #7fe6c4; --c3: #ffd166; --c4: #8ec5ff;
-  --c5: #c9a2ff; --c6: #ffb37a; color-scheme: dark; }
-:root[data-theme=light] { --bg: #fbf5f8; --card: #ffffff; --line: #e3d3de; --soft: #6b5672; --ink: #1a0f1f;
-  --up: #08704d; --down: #c02a4a; --c1: #c02a4a; --c2: #08704d; --c3: #946000; --c4: #1d63b8;
-  --c5: #7a3fc0; --c6: #b4501a; color-scheme: light; }
-
-/* ---------- basics ---------- */
+/* ---------- colours: every colour is a variable, so the theme switch changes them all ---------- */ :root { --bg: #0b1220; --card: #152033; --line: #2c3a53; --soft: #aab7cc; --ink: #ffffff; --main: #5aa9ff; --up: #3ddc97; --down: #ff7b7b; --c1: #5aa9ff; --c2: #ffb454; --c3: #3ddc97; --c4: #ff7eb6; --c5: #4fd6e0; --c6: #d9d36a; color-scheme: dark; } :root[data-theme=light] { --bg: #f5f8fc; --card: #ffffff; --line: #d5deea; --soft: #52607a; --ink: #0b1220; --main: #1d5fd1; --up: #08704d; --down: #c4283c; --c1: #1d5fd1; --c2: #a85a00; --c3: #08704d; --c4: #b8256e; --c5: #0a7285; --c6: #6b6400; color-scheme: light; } /* ---------- basics ---------- */
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Inter, system-ui, sans-serif;
   transition: background .4s, color .4s; }
@@ -22,7 +14,7 @@ a { color: inherit; }
 button, input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line);
   border-radius: 10px; min-height: 44px; padding: 0 14px; }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--down); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
 footer { border-top: 1px solid var(--line); margin-top: 48px; font-size: 14px; }
 
 /* ---------- top bar (the menu moves to the bottom on a phone) ---------- */
@@ -94,10 +86,10 @@ svg text { font-size: 13px; fill: var(--soft); }
 .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px; margin-top: 40px; }
 .three > div { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 10px; align-content: start; }
 .big { font-size: 30px; font-weight: 600; line-height: 1.15; }
-.meter { position: relative; height: 8px; border-radius: 9px; background: linear-gradient(90deg, var(--down), var(--c5), var(--up)); }
+.meter { position: relative; height: 8px; border-radius: 9px; background: linear-gradient(90deg, var(--down), var(--c2), var(--up)); }
 .meter i { position: absolute; top: -6px; width: 4px; height: 20px; border-radius: 3px; background: var(--ink); }
 .ends { display: flex; justify-content: space-between; font-size: 14px; }
-input[type=range] { width: 100%; padding: 0; border: 0; background: none; accent-color: var(--down); }
+input[type=range] { width: 100%; padding: 0; border: 0; background: none; accent-color: var(--main); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .pair label { display: grid; gap: 4px; font-size: 14px; }
 .pair select { width: 100%; }
 table { width: 100%; border-collapse: collapse; margin-top: 28px; }
@@ -117,4 +109,4 @@ th { font-weight: 600; }
 .scroll { overflow-x: auto; }
 
 @media (max-width: 1000px) { .flow li::before { right: 0; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }#ticker { overflow: hidden; border-bottom: 1px solid var(--line); background: var(--card); } #ticker > div { display: flex; width: max-content; animation: run 120s linear infinite; } #ticker:hover > div, #ticker:active > div, #ticker:focus-within > div { animation-play-state: paused; } #ticker a { display: flex; gap: 8px; padding: 10px 18px; font-size: 14px; white-space: nowrap; text-decoration: none; font-variant-numeric: tabular-nums; } @keyframes run { to { transform: translateX(-50%); } } @media (prefers-reduced-motion: reduce) { #ticker { overflow-x: auto; } }
