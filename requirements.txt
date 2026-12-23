@@ -1,0 +1,6 @@
+pandas
+yfinance
+sqlalchemy
+psycopg[binary]
+python-dotenv
+pytest

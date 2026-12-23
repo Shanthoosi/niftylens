@@ -1,0 +1,48 @@
+import json
+from datetime import datetime, timezone
+
+import pandas as pd
+from sqlalchemy import text
+
+from db import engine
+from experiment import experiment
+from stocks import INDEX, STOCKS
+
+PRICES = ["open", "high", "low", "close"]
+
+
+def export():
+    """Write everything the website needs into site/data.json."""
+    prices = pd.read_sql(
+        text("""SELECT symbol, date, open::float AS open, high::float AS high,
+                       low::float AS low, close::float AS close FROM daily_prices"""), engine)
+    with engine.connect() as conn:
+        run = conn.execute(text(
+            "SELECT status, message FROM pipeline_runs ORDER BY run_id DESC LIMIT 1")).first()
+
+    dates = sorted(prices["date"].unique())[-250:]
+    items = {}
+    for symbol, name, sector in STOCKS:
+        table = prices[prices["symbol"] == symbol].set_index("date")[PRICES]
+        have = [i for i, d in enumerate(dates) if d in table.index]
+        if len(have) < 41:
+            print("Not enough days for", name)
+            continue
+        table = table.reindex(dates).ffill()  # a gap repeats the last known price
+        items[symbol] = {
+            "symbol": symbol.replace(".NS", ""), "name": name, "sector": sector,
+            "last": have[-1],
+            "prices": [None if pd.isna(r[3]) else list(r) for r in table.values.tolist()],
+        }
+
+    data = {
+        "updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
+        "status": run.status, "message": run.message,
+        "dates": [str(d) for d in dates],
+        "index": items.pop(INDEX),
+        "stocks": sorted(items.values(), key=lambda s: s["name"]),
+        "experiment": experiment(),
+    }
+    with open("site/data.json", "w", encoding="utf-8") as f:
+        json.dump(data, f)
+    print("Saved site/data.json with", len(data["stocks"]), "stocks")
