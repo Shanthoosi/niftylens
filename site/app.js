@@ -3,6 +3,18 @@ const money = (x) => x.toLocaleString("en-IN", { minimumFractionDigits: 2, maxim
 const day = (text) => new Date(text + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Light and dark mode. The choice is remembered on this device
+const root = document.documentElement;
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  $("theme").setAttribute("aria-checked", theme === "light");
+}
+$("theme").onclick = () => {
+  setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+  localStorage.setItem("theme", root.dataset.theme);
+};
+setTheme(root.dataset.theme);
+
 // 1. Load the data that the pipeline made
 const data = await (await fetch("data.json")).json();
 const all = [data.index, ...data.stocks];
@@ -42,7 +54,7 @@ function show(stock) {
   const y = (v) => 20 + ((high - v) / (high - low || 1)) * (height - 40);
   const line = values.map((v, i) => `${i ? "L" : "M"}${x(i)} ${y(v)}`).join("");
   $("chart").innerHTML =
-    `<path class="draw" pathLength="1" d="${line}"/><circle id="dot" r="7" fill="#fff" cx="-20"/>`;
+    `<path class="draw" pathLength="1" d="${line}"/><circle id="dot" r="7" fill="var(--ink)" cx="-20"/>`;
 
   function rest() {
     counting++;

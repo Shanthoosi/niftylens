@@ -5,9 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NiftyLens</title>
   <link rel="stylesheet" href="style.css">
+  <script>
+    // choose the theme before the page is drawn: the saved choice, or the device's setting
+    document.documentElement.dataset.theme = localStorage.getItem("theme")
+      || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  </script>
 </head>
 <body>
-  <header><b>NiftyLens</b><span id="asof"></span></header>
+  <header><b>NiftyLens</b><span id="asof"></span><button id="theme" role="switch" aria-label="Light mode"></button></header>
   <main>
     <h1 id="name">Loading</h1>
     <div id="price"></div>
