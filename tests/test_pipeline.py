@@ -23,6 +23,12 @@ def test_zero_price_is_removed():
     assert len(clean(pd.DataFrame([row(), row("2026-12-02", 0.0)]))) == 1
 
 
+def test_holiday_row_is_removed():
+    holiday = {"symbol": "TCS.NS", "date": "2026-01-15", "open": 100.0, "high": 100.0,
+               "low": 100.0, "close": 100.0, "volume": 0}
+    assert len(clean(pd.DataFrame([row(), holiday]))) == 1
+
+
 def test_gap_is_reported():
     from check import find_missing
     rows = [("day 1", "A"), ("day 1", "B"), ("day 2", "A")]

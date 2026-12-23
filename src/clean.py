@@ -12,4 +12,7 @@ def clean(df):
     df = df[(df[PRICES] > 0).all(axis=1)]
     df[PRICES] = df[PRICES].round(2)
     df["volume"] = df["volume"].fillna(0).astype(int)
+    # on a market holiday Yahoo can repeat one price all day, with nothing traded
+    holiday = (df["high"] == df["low"]) & (df["volume"] == 0)
+    df = df[~holiday]
     return df[["symbol", "date", *PRICES, "volume"]]
