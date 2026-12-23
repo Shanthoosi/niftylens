@@ -16,7 +16,7 @@ $("theme").onclick = () => {
 setTheme(root.dataset.theme);
 
 // 1. Load the data that the pipeline made
-const data = await (await fetch("data.json")).json();
+const data = await (await fetch("data.json", { cache: "no-cache" })).json();
 const all = [data.index, ...data.stocks];
 for (const s of all) {
   s.close = s.prices.map((p) => p && p[3]);
