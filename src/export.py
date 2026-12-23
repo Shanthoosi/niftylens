@@ -17,8 +17,8 @@ def export():
         text("""SELECT symbol, date, open::float AS open, high::float AS high,
                        low::float AS low, close::float AS close FROM daily_prices"""), engine)
     with engine.connect() as conn:
-        run = conn.execute(text(
-            "SELECT status, message FROM pipeline_runs ORDER BY run_id DESC LIMIT 1")).first()
+        runs = conn.execute(text("""SELECT run_time, status, rows_in_db, message
+                                    FROM pipeline_runs ORDER BY run_id DESC LIMIT 8""")).all()
 
     dates = sorted(prices["date"].unique())[-250:]
     items = {}
@@ -37,7 +37,9 @@ def export():
 
     data = {
         "updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-        "status": run.status, "message": run.message,
+        "status": runs[0].status, "message": runs[0].message,
+        "runs": [{"time": r.run_time.isoformat(), "status": r.status,
+                  "rows": r.rows_in_db, "message": r.message} for r in runs],
         "dates": [str(d) for d in dates],
         "index": items.pop(INDEX),
         "stocks": sorted(items.values(), key=lambda s: s["name"]),

@@ -12,21 +12,25 @@
   </script>
 </head>
 <body>
-  <header><b>NiftyLens</b><span id="asof"></span><button id="theme" role="switch" aria-label="Light mode"></button></header>
-  <main>
-    <h1 id="name">Loading</h1>
-    <div id="price"></div>
-    <p id="change"></p>
-    <svg id="chart" role="img" aria-label="Price chart"></svg>
-
-    <h2 id="mood"></h2>
-    <div id="stocks"></div>
-
-    <h2>Does the uptrend label work?</h2>
-    <p id="result"></p>
-    <div id="bars"></div>
-  </main>
-  <footer id="status"></footer>
+  <header>
+    <a class="logo" href="#home">NiftyLens</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#sectors">Sectors</a>
+      <a href="#stocks">Stocks</a>
+      <a href="#compare">Compare</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <span id="asof"></span>
+    <button id="theme" role="switch" aria-label="Light mode"></button>
+  </header>
+  <main id="page"><p>Loading prices…</p></main>
+  <footer id="foot"></footer>
+  <a href="https://github.com/Shanthoosi/niftylens" target="_blank" rel="noopener"
+     style="display:flex;align-items:center;gap:12px;max-width:1160px;margin:auto;padding:0 16px 32px;text-decoration:none">
+    <img src="https://github.com/Shanthoosi.png?size=80" alt="" width="40" height="40" style="border-radius:50%">
+    <span>Created by <b>Shanthoosi</b><br><u>See the code on GitHub</u></span>
+  </a>
   <script type="module" src="app.js"></script>
 </body>
 </html>
