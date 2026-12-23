@@ -1,5 +1,7 @@
 name: Daily pipeline
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "17 11,14,17 * * 1-5"   # 4:47, 7:47 and 10:47 PM in India, Monday to Friday
   workflow_dispatch:
