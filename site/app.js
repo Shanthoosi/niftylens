@@ -25,7 +25,7 @@ function countTo(end) {
   const start = performance.now(), id = ++counting;
   function frame(time) {
     if (id !== counting) return;                       // a newer number has taken over
-    const t = calm ? 1 : Math.min((time - start) / 900, 1);
+    const t = calm ? 1 : Math.min(Math.max(time - start, 0) / 900, 1);
     $("price").textContent = money(end * (1 - (1 - t) ** 3));
     if (t < 1) requestAnimationFrame(frame);
   }
@@ -83,7 +83,7 @@ all.forEach((stock, i) => {
 
 // 5. Words, experiment and data status
 const rose = data.stocks.filter((s) => s.change >= 0).length;
-$("mood").textContent = `${rose} stocks rose, ${data.stocks.length - rose} fell`;
+$("mood").textContent = `${rose} ${rose === 1 ? "stock" : "stocks"} rose, ${data.stocks.length - rose} fell`;
 $("asof").textContent = day(data.dates.at(-1));
 $("status").textContent = `Data check: ${data.message}. Yahoo Finance prices (unofficial). For learning, not investment advice.`;
 
