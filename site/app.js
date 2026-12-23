@@ -101,7 +101,7 @@ function movingAverage(values, n) {
 let homeRange = "6M", picked = null;
 function homePage() {
   const rose = today.filter((s) => s.change >= 0).length, best = [...today].sort((a, b) => b.change - a.change);
-  page.innerHTML = `<h1 style="font-size:20px;margin:0">NIFTY 50</h1><div class="price" id="price"></div><p id="change"></p>
+    page.innerHTML = `<h1 style="margin:0">Market overview</h1><p class="soft" style="margin:6px 0 24px">NIFTY 50 and ${stocks.length} major Indian companies at a glance</p><h2 style="font-size:20px;margin:0">NIFTY 50</h2><div class="price" id="price"></div><p id="change"></p>
     <div class="tools"><div id="range"></div></div><svg class="chart" id="chart" role="img" aria-label="NIFTY 50 chart"></svg>
     <h2>${rose} ${rose === 1 ? "stock" : "stocks"} rose, ${today.length - rose} fell</h2>
     <p class="soft">Each dot is one company, placed by its change. Tap a dot.</p>
