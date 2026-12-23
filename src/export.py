@@ -15,7 +15,7 @@ def export():
     """Write everything the website needs into site/data.json."""
     prices = pd.read_sql(
         text("""SELECT symbol, date, open::float AS open, high::float AS high,
-                       low::float AS low, close::float AS close FROM daily_prices"""), engine)
+                       low::float AS low, close::float AS close, volume FROM daily_prices"""), engine)
     with engine.connect() as conn:
         runs = conn.execute(text("""SELECT run_time, status, rows_in_db, message
                                     FROM pipeline_runs ORDER BY run_id DESC LIMIT 8""")).all()
@@ -31,7 +31,7 @@ def export():
         table = table.reindex(dates).ffill()  # a gap repeats the last known price
         items[symbol] = {
             "symbol": symbol.replace(".NS", ""), "name": name, "sector": sector,
-            "last": have[-1],
+            "last": have[-1], "volume": int(prices.loc[(prices["symbol"] == symbol) & (prices["date"] == dates[have[-1]]), "volume"].iloc[0]),
             "prices": [None if pd.isna(r[3]) else list(r) for r in table.values.tolist()],
         }
 
