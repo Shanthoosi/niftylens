@@ -40,8 +40,8 @@ const sectors = [...new Set(stocks.map((s) => s.sector))].map((name) => {
   return { name, id: name.toLowerCase(), list, change: average(list.map((s) => s.change)) };
 }).sort((a, b) => b.change - a.change);
 
-$("asof").textContent = day(data.dates[DAYS - 1]);
-$("foot").textContent = `Data check: ${data.message}. End-of-day prices from Yahoo Finance (unofficial). For learning, not investment advice.`;
+const updated = new Date(data.updated).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST"; $("asof").textContent = day(data.dates[DAYS - 1]);
+$("foot").textContent = `Data check: ${data.message}. Updated ${updated}. Prices from Yahoo Finance (unofficial) can be some minutes late. For learning, not investment advice.`;
 
 const running = [index, ...stocks].map((s) => `<a href="#${s === index ? "home" : `stock-${s.id}`}"><b>${safe(s.name)}</b> ${money(s.now)} ${percent(s.change)}</a>`).join(""); $("ticker").innerHTML = `<div>${running}${running.replaceAll("<a ", `<a tabindex="-1" aria-hidden="true" `)}</div>`; // ---------- 4. parts used on several pages ----------
 const RANGES = { "1M": 21, "3M": 63, "6M": 126, "1Y": 250 };
@@ -101,7 +101,7 @@ function movingAverage(values, n) {
 let homeRange = "6M", picked = null;
 function homePage() {
   const rose = today.filter((s) => s.change >= 0).length, best = [...today].sort((a, b) => b.change - a.change);
-    page.innerHTML = `<h1 style="margin:0">Market overview</h1><p class="soft" style="margin:6px 0 24px">NIFTY 50 and ${stocks.length} major Indian companies at a glance</p><h2 style="font-size:20px;margin:0">NIFTY 50</h2><div class="price" id="price"></div><p id="change"></p>
+    page.innerHTML = `<h1 style="margin:0">Market overview</h1><p class="soft" style="margin:6px 0 24px">NIFTY 50 and ${stocks.length} major Indian companies at a glance<br>Last updated: <b>${updated}</b></p><h2 style="font-size:20px;margin:0">NIFTY 50</h2><div class="price" id="price"></div><p id="change"></p>
     <div class="tools"><div id="range"></div></div><svg class="chart" id="chart" role="img" aria-label="NIFTY 50 chart"></svg>
     <h2>${rose} ${rose === 1 ? "stock" : "stocks"} rise, ${today.length - rose} fall</h2>
     <p class="soft">Each dot is one company, placed by its change. Tap a dot.</p>
