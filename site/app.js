@@ -106,8 +106,8 @@ function homePage() {
     <h2>${rose} ${rose === 1 ? "stock" : "stocks"} rise, ${today.length - rose} fall</h2>
     <p class="soft">Each dot is one company, placed by its change. Tap a dot.</p>
     <div class="picked" id="picked" aria-live="polite"></div><svg id="map" role="group" aria-label="Market map"></svg>
-    <div class="two"><div><h2>Top gainers</h2>${best.slice(0, 4).map(row).join("")}</div>
-    <div><h2>Top losers</h2>${best.slice(-4).reverse().map(row).join("")}</div></div>`;
+    <div class="two"><div><h2>Top gainers</h2>${best.filter((s) => s.change > 0).slice(0, 4).map(row).join("") || "No stock is up today."}</div>
+    <div><h2>Top losers</h2>${best.filter((s) => s.change < 0).slice(-4).reverse().map(row).join("") || "No stock is down today."}</div></div>`;
   const draw = () => {
     const first = DAYS - lastDays(homeRange), read = priceReader(index, first);
     read(null);
