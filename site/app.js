@@ -97,12 +97,12 @@ function movingAverage(values, n) {
   return values.map((_, i) => i < n - 1 || values[i - n + 1] == null ? null : average(values.slice(i - n + 1, i + 1)));
 }
 
-// ---------- 5. page: Home ----------
+function dayTable(s) { const days = [s.last, s.last - 1], move = (d) => (s.close[d] / s.close[d - 1] - 1) * 100, half = s.prices.slice(-126).filter(Boolean); const rows = [["Open", (d) => money(s.prices[d][0])], ["High", (d) => money(s.prices[d][1])], ["Low", (d) => money(s.prices[d][2])], ["Close", (d) => money(s.close[d])], ["Previous close", (d) => money(s.close[d - 1])], ["Change", (d) => percent(move(d))]]; if (s.volume && s.volume_before) rows.push(["Volume", (d) => (d === s.last ? s.volume : s.volume_before).toLocaleString("en-IN")]); return `<table style="margin:0;font-variant-numeric:tabular-nums"><tr><th>Prices</th>${days.map((d) => `<th style="text-align:right">${day(data.dates[d])}</th>`).join("")}</tr>${rows.map(([name, value]) => `<tr><td class="soft">${name}</td>${days.map((d, i) => `<td style="text-align:right${i ? "" : ";font-weight:600"}">${value(d)}</td>`).join("")}</tr>`).join("")}</table> <p class="soft" style="font-size:14px">6-month high ${money(Math.max(...half.map((p) => p[1])))}, low ${money(Math.min(...half.map((p) => p[2])))}</p>`; } // ---------- 5. page: Home ----------
 let homeRange = "6M", picked = null;
 function homePage() {
   const rose = today.filter((s) => s.change >= 0).length, best = [...today].sort((a, b) => b.change - a.change);
     page.innerHTML = `<h1 style="margin:0">Market overview</h1><p class="soft" style="margin:6px 0 24px">NIFTY 50 and ${stocks.length} major Indian companies at a glance<br>Last updated: <b>${updated}</b></p><h2 style="font-size:20px;margin:0">NIFTY 50</h2><div class="price" id="price"></div><p id="change"></p>
-    <div class="tools"><div id="range"></div></div><svg class="chart" id="chart" role="img" aria-label="NIFTY 50 chart"></svg>
+    <div class="tools"><div id="range"></div></div><svg class="chart" id="chart" role="img" aria-label="NIFTY 50 chart"></svg><div style="max-width:560px;margin-top:32px">${dayTable(index)}</div>
     <h2>${rose} ${rose === 1 ? "stock" : "stocks"} rise, ${today.length - rose} fall</h2>
     <p class="soft">Each dot is one company, placed by its change. Tap a dot.</p>
     <div class="picked" id="picked" aria-live="polite"></div><svg id="map" role="group" aria-label="Market map"></svg>
@@ -211,7 +211,7 @@ function stockPage(s) {
   page.innerHTML = `<a class="soft" href="#stocks">All stocks</a><h1 style="margin:10px 0 0">${safe(s.name)}</h1><p class="soft">${safe(s.sector)}, ${safe(s.symbol)}</p>
     <div class="price" id="price"></div><p id="change"></p><div class="tools"><div id="range"></div><div id="type"></div></div>
     <svg class="chart" id="chart" role="img" aria-label="${safe(s.name)} chart"></svg><p class="soft" style="margin-top:8px">Dashed line: average of the last 30 trading days.</p>
-    <div class="three" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))"><div><b>Prices on ${day(data.dates[s.last])}</b><div>${[["Open", money(s.prices[s.last][0])], ["High", money(s.prices[s.last][1])], ["Low", money(s.prices[s.last][2])], ["Close", money(s.now)], ["Previous close", money(s.close[s.last - 1])], ["Volume", s.volume ? s.volume.toLocaleString("en-IN") : "Not available"], ["6-month high / low", `${money(Math.max(...s.prices.slice(-126).filter(Boolean).map((p) => p[1])))} / ${money(Math.min(...s.prices.slice(-126).filter(Boolean).map((p) => p[2])))}`]].map(([name, value]) => `<div class="ends" style="font-size:16px;padding:9px 0;border-top:1px solid var(--line)"><span class="soft">${name}</span><b>${value}</b></div>`).join("")}</div></div><div><b>Trend label</b><div class="big ${trend === "Uptrend" ? "up" : trend === "Downtrend" ? "down" : ""}">${trend}</div>
+    <div class="three" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))"><div>${dayTable(s)}</div><div><b>Trend label</b><div class="big ${trend === "Uptrend" ? "up" : trend === "Downtrend" ? "down" : ""}">${trend}</div>
       <p>${trend === "Sideways" ? "The price and its 7-day average do not agree." : `The price and its 7-day average are both ${trend === "Uptrend" ? "above" : "below"} the 30-day average.`}
       <a href="#how">Our test found no advantage in the uptrend label.</a></p></div>
     <div><b>One-year range</b><div class="big">${place.toFixed(0)}% of the way up</div><div class="meter"><i style="left:calc(${place}% - 2px)"></i></div>

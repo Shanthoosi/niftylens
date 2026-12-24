@@ -31,7 +31,7 @@ def export():
         table = table.reindex(dates).ffill()  # a gap repeats the last known price
         items[symbol] = {
             "symbol": symbol.replace(".NS", ""), "name": name, "sector": sector,
-            "last": have[-1], "volume": int(prices.loc[(prices["symbol"] == symbol) & (prices["date"] == dates[have[-1]]), "volume"].iloc[0]),
+            "last": have[-1], "volume_before": int(prices.loc[(prices["symbol"] == symbol) & (prices["date"] == dates[have[-2]]), "volume"].iloc[0]), "volume": int(prices.loc[(prices["symbol"] == symbol) & (prices["date"] == dates[have[-1]]), "volume"].iloc[0]),
             "prices": [None if pd.isna(r[3]) else list(r) for r in table.values.tolist()],
         }
 
