@@ -1,6 +1,6 @@
 # NiftyLens
 
-An automated data pipeline and interactive dashboard for Indian stock market analysis.
+Automated Indian Stock Market Data Pipeline and Analysis Platform.
 
 **Domain:** Data Engineering
 
